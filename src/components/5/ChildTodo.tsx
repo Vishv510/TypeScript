@@ -18,12 +18,12 @@ function slowFunction() {
   } 
 }
 
-function ChildTodo({todoData, onToggle}:childData) {
+function ChildTodo({todoData, onToggle}:childData): React.ReactNode {
     slowFunction(); // artificial lag
     // console.log("Render:", todoData.id);
 
     return (<>       
-        <span>{<input type="checkbox" checked={todoData.completed} onChange={() => onToggle(todoData.id)}/>}</span>
+        {<input type="checkbox" checked={todoData.completed} onChange={() => onToggle(todoData.id)}/>}
         <span>{todoData.text}</span>
     </>)
 }

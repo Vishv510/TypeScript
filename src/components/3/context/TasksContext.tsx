@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useReducer, type ReactNode } from "react";
+import { useReducer, type ReactNode } from "react";
+import { TaskContext, TasksDispatchContext } from "./TaskContext";
 
 interface Task {
     id: number,
@@ -8,8 +9,6 @@ interface Task {
 
 type Action = {type: "added";id:number, text: string} | { type: "changed"; id: number; text: string; done: boolean} | {type: "deleted"; id: number} | {type: "toggle"; id: number}
 
-export const TaskContext = createContext<Task[]>([]); // for State context
-export const TasksDispatchContext = createContext<React.Dispatch<Action>>(() => {}); // for reducer function
 
 function tasksReducer(state: Task[], action: Action) {
     switch (action.type) {
@@ -33,12 +32,12 @@ function tasksReducer(state: Task[], action: Action) {
     }
 }
 
-const initialTasks = [
+const initialTasks:Task[] = [
   { id: 1, text: 'Learn React', done: false },
   { id: 2, text: 'Build a project', done: false },
 ]
 
-export default function TasksProvider ({children} :{children: ReactNode}) {
+export default function TasksProvider ({children} :{children: ReactNode}): ReactNode {
     const [tasks, dispatch] = useReducer(tasksReducer, initialTasks);
 
 
@@ -49,12 +48,4 @@ export default function TasksProvider ({children} :{children: ReactNode}) {
             </TasksDispatchContext.Provider>
         </TaskContext.Provider>
     )
-}
-
-export function useTasks(): Task[]{
-    return useContext(TaskContext);
-}
-
-export function useTasksDispatch(): React.Dispatch<Action> {
-    return useContext(TasksDispatchContext);
 }

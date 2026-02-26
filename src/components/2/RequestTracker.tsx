@@ -1,6 +1,6 @@
-import { useState } from "react"
+import React, { useState } from "react"
 
-export default function RequestTracker(){
+export default function RequestTracker() : React.ReactNode{
     const [pending, setPending] = useState<number>(0);
 
     function handleBuy():void{

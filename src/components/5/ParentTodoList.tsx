@@ -1,5 +1,5 @@
-import {  useCallback, useState } from "react";
-import { todos } from "./todos";
+import {  useCallback, useMemo, useState, type ReactNode } from "react";
+import { TODOS } from "./todos";
 import ChildTodo from "./ChildTodo";
 
 type Todo ={
@@ -11,8 +11,8 @@ type Todo ={
 interface TodoCallback{
     (id: number): void
 }
-export default function ParentTodos () {
-    const [Todos,setTodos] = useState<Todo[] | []>(todos);
+export default function ParentTodos (): ReactNode {
+    const [todos,setTodos]  = useState<Todo[] | []>(TODOS);
     const [query, setQuery] = useState(""); 
 
     // without call back
@@ -26,12 +26,19 @@ export default function ParentTodos () {
 
 
     const onToggle = useCallback<TodoCallback>((id:number) => {
-        setTodos(prev => 
-            prev.map<Todo>(t => 
-                t.id === id ? { ...t, completed: !t.completed} : t
+        setTodos(prevTodos => 
+            prevTodos.map(todo => 
+                todo.id === id ? { ...todo, completed: !todo.completed} : todo
             )
         )
+        // after refresh ,all todos reset // for persist we have to store in localstorage
     }, []);
+
+    const filterTodos = useMemo(() => {
+        return todos.filter(todo => 
+            todo.text.toLowerCase().includes(query.toLowerCase())
+        )
+    }, [todos, query]);
 
     return (<>
     <div>
@@ -43,7 +50,7 @@ export default function ParentTodos () {
         />
     </div>
         <ul>
-            {Todos.map((todo) => 
+            {filterTodos.map((todo) => 
                 <li key={todo.id}>
                     <ChildTodo  todoData={todo} onToggle={onToggle}/>
                 </li>

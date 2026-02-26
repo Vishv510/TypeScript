@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
-export default function ClockComponent(){
+export default function ClockComponent(): ReactNode{
     const [currentTime, setCurrentTime] = useState<Date>(new Date());
 
     useEffect(()=>{

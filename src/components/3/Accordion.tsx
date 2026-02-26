@@ -1,4 +1,4 @@
-import { useState } from "react"
+import React, { useState, type JSX } from "react"
 
 type Panel = {
     isActive: boolean,
@@ -10,7 +10,12 @@ type Panel = {
     ind: number
 }
 
-function Panel({isActive, onShow, data, ind}:Panel){
+type dataType = {
+    title: string,
+    content: string
+}
+
+function Panel({isActive, onShow, data, ind}:Panel): JSX.Element{
 
     return (<div>
         <h1 onClick={onShow}>
@@ -22,12 +27,7 @@ function Panel({isActive, onShow, data, ind}:Panel){
     </div>)
 }
 
-type dataType = {
-    title: string,
-    content: string
-}
-
-export default function Accordion(){
+export default function Accordion() : React.ReactNode{
     const [active, setActive] = useState<number>(0);
     const data:dataType[] = [{
         title: "title 1",

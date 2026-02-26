@@ -1,6 +1,7 @@
-import useDocumentTitle from "./Hooks/DocumentTitle";
+import type { ReactNode } from "react";
+import useDocumentTitle from "./Hooks/useDocumentTitle";
 
-export default function ProfilePage() {
+export default function ProfilePage(): ReactNode{
     const documentTitle = useDocumentTitle('User Profile');
 
     return (<div>

@@ -6,8 +6,8 @@ export default function NavigationSystem():JSX.Element {
     const [route, setRoute] = useState<string>("");
 
     return (<>
-        <button onClick={() => setRoute(() => "Home")}>Home Page</button>
-        <button onClick={() => setRoute(() => "Profile")}>Profile Page</button>
+        <button onClick={() => setRoute("Home")}>Home Page</button>
+        <button onClick={() => setRoute("Profile")}>Profile Page</button>
 
         {route === "Home" && <HomePage/>}
         {route === "Profile" && <ProfilePage/>}

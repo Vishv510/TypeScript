@@ -1,6 +1,8 @@
 // no idea where to put type
 
-export default function EditTool(){
+import type React from "react";
+
+export default function EditTool() : React.ReactNode{
     function handleBoldClick():void{
         alert("Making text bold!");
     }

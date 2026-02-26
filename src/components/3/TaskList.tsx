@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { useTasks, useTasksDispatch } from './TasksContext'
+import React, { useState } from 'react'
+import { useTasks, useTasksDispatch } from './Hook/useTask'
 
 interface Task {
   id: number
@@ -7,7 +7,7 @@ interface Task {
   done: boolean
 }
 
-export default function TaskList() {
+export default function TaskList(): React.ReactNode {
   const tasks = useTasks()
   const dispatch = useTasksDispatch()
   const [editId, setEditId] = useState<number | null>(null)
@@ -18,16 +18,16 @@ export default function TaskList() {
     setEditText(task.text)
   }
 
-  function handleSaveEdit(task: Task) {
+  function handleSaveEdit(task: Task): void {
     dispatch({ type: 'changed', id: task.id, text: editText, done: task.done })
     setEditId(null)
   }
 
-  function handleToggle(task: Task) {
+  function handleToggle(task: Task):void {
     dispatch({ type: 'changed', id: task.id, text: task.text, done: !task.done })
   }
 
-  function handleDelete(id: number) {
+  function handleDelete(id: number) : void{
     dispatch({ type: 'deleted', id })
   }
 

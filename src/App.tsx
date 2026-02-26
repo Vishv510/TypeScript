@@ -1,25 +1,28 @@
 import './App.css'
 import ParentTodos from './components/5/ParentTodoList';
-import Accordion from './components/Accordion';
-import AddTask from './components/AddTask';
-import BioComponent from './components/BioComponent'
-import ConditionalRend from './components/ConditionalRendering';
-import EditTool from './components/EditorToolbar';
-import ImageFetch from './components/ImageFetch';
-import ParentClock from './components/ParentClock';
-import PersonForm from './components/PersonForm';
-import ProfileCard from './components/ProfileCard'
-import VideoComponent from './components/RenderVideo';
-import RequestTracker from './components/RequestTracker';
-import RenderList from './components/ScientistList';
-import NavigationSystem from './components/SimpleNavigation';
-import TaskList from './components/TaskList';
-import TasksProvider from './components/TasksContext';
-import TodoList from './components/TodoList';
+import Accordion from './components/3/Accordion';
+
+import BioComponent from './components/1/BioComponent'
+import ConditionalRend from './components/1/ConditionalRendering';
+import EditTool from './components/2/EditorToolbar';
+import ImageFetch from './components/2/ImageFetch';
+import ParentClock from './components/4/ParentClock';
+import PersonForm from './components/2/PersonForm';
+import ProfileCard from './components/1/ProfileCard'
+import VideoComponent from './components/4/RenderVideo';
+import RequestTracker from './components/2/RequestTracker';
+import RenderList from './components/1/ScientistList';
+import NavigationSystem from './components/4/SimpleNavigation';
+import TaskList from './components/3/TaskList';
+import TasksProvider from './components/3/context/TasksContext';
+import TodoList from './components/3/TodoList';
+import AddTask from './components/3/AddTask';
+
+
+const user1 = {name : "user1", profileImg: "https://static.vecteezy.com/system/resources/previews/009/952/572/original/male-profile-picture-vector.jpg", fullName: "User1 Fullname", follower: 234, following:100};
+const user2 = {name : "user1", profileImg: "https://image.lexica.art/full_jpg/8f87cbeb-233e-42b7-9822-241444d591b1", fullName: "User2 Fullname", follower: 345, following:1000};
 
 function App() {
-  const user1 = {name : "user1", profileImg: "https://static.vecteezy.com/system/resources/previews/009/952/572/original/male-profile-picture-vector.jpg", fullName: "User1 Fullname", follower: 234, following:100};
-  const user2 = {name : "user1", profileImg: "https://image.lexica.art/full_jpg/8f87cbeb-233e-42b7-9822-241444d591b1", fullName: "User2 Fullname", follower: 345, following:1000};
 
   return (
     <>

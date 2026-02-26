@@ -1,8 +1,34 @@
+import type React from "react";
+import type { JSX } from "react";
+
 type urlType ={
     url?: string
 }
 
-function AvatarComponent({url} : urlType) {
+type profileName ={
+    name?: string,
+    fullNAME?: string
+}
+
+type StatsType = {
+    Followers?: number,
+    Following?: number
+}
+
+type Person = {
+        profileImg?: string,
+        name?: string,
+        fullName?: string,
+        follower?: number,
+        following?: number
+    }
+
+
+type ProfileCardType = {
+    person?: Person
+}
+
+function AvatarComponent({url} : urlType): JSX.Element {
     const imgUrl = url ?? "https://wallpapers.com/images/hd/blank-default-pfp-wue0zko1dfxs9z2c.jpg";
     return (
         <img 
@@ -18,12 +44,7 @@ function AvatarComponent({url} : urlType) {
     )
 }
 
-type profileName ={
-    name?: string,
-    fullNAME?: string
-}
-
-function UserInfoComponent({name, fullNAME}:profileName) {
+function UserInfoComponent({name, fullNAME}:profileName):React.ReactNode {
     const fullName = fullNAME ?? "Vishv Moradiya";
     const userName = name ?? "vish_mor";
     const bio = "learner";
@@ -46,12 +67,7 @@ function UserInfoComponent({name, fullNAME}:profileName) {
     </div>
 }
 
-type StatsType = {
-    Followers?: number,
-    Following?: number
-}
-
-function Stats({Followers, Following}:StatsType) {
+function Stats({Followers, Following}:StatsType) : React.ReactNode {
   const followers = Followers ?? 1250;
   const following = Following ?? 320;
 
@@ -75,20 +91,8 @@ function Stats({Followers, Following}:StatsType) {
   );
 }
 
-type Person = {
-        profileImg?: string,
-        name?: string,
-        fullName?: string,
-        follower?: number,
-        following?: number
-    }
 
-
-type ProfileCardType = {
-    person?: Person
-}
-
-export default function ProfileCard ({person} : ProfileCardType){
+export default function ProfileCard ({person} : ProfileCardType): React.ReactNode{
     return  <>
         <div style={{ display: "flex", justifyContent: "space-around"}}>
                 
@@ -100,5 +104,4 @@ export default function ProfileCard ({person} : ProfileCardType){
         </div>
         <br />
     </>
-    
 }

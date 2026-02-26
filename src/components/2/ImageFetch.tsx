@@ -10,7 +10,7 @@ const imgURL:string[] = [
 ]
 
 
-export default function ImageFetch(){
+export default function ImageFetch() : React.ReactNode{
     const [ind, setInd] = useState<number>(0);
 
     function prev():void{

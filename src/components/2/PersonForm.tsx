@@ -6,7 +6,7 @@ type PersonDetails = {
     email: string
 }
 
-export default function PersonForm(){
+export default function PersonForm(): React.ReactNode{
     const [person, setPerson] = useState<PersonDetails>({ firstName: 'Barbara', lastName: 'Hepworth', email: 'bhepworth@react.com' });
 
     function handleChange(e : ChangeEvent<HTMLInputElement>):void{

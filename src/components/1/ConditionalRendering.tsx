@@ -1,9 +1,11 @@
+import type { JSX } from "react"
+
 interface prop {
     name: string,
     isPacked: boolean
 }
 
-export default function ConditionalRend({name, isPacked}: prop) {
+export default function ConditionalRend({name, isPacked}: prop): JSX.Element {
     const fg:boolean = isPacked
     return (<div>
         <p>2<sup>nd</sup> point:</p>

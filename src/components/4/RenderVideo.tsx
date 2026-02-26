@@ -1,6 +1,6 @@
-import { useRef } from "react"
+import { useRef, type ReactNode } from "react"
 
-export default function VideoComponent(){
+export default function VideoComponent(): ReactNode{
     const videoRef = useRef<HTMLVideoElement>(null);
 
     function handlePlay(){

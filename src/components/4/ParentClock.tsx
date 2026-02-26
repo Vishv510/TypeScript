@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import ClockComponent from "./Clock"
 
-export default function ParentClock() {
+export default function ParentClock() : ReactNode{
     
     const [fg, setFg] = useState<boolean>(true);
     return (<>

@@ -1,4 +1,4 @@
-import { useReducer, useState } from "react";
+import React, { useReducer, useState } from "react";
 
 interface Todo {
     id: number,
@@ -7,6 +7,10 @@ interface Todo {
 }
 
 type Action = {type: "added";id:number, text: string} | { type: "changed"; id: number; text: string; done: boolean} | {type: "deleted"; id: number} | {type: "toggle"; id: number}
+
+const INITIALTodos: Todo[] = [
+    { id: 1, text: 'Learn React', done: false },
+]
 
 function reducer(state: Todo[], action: Action): Todo[]{
     switch (action.type){
@@ -33,13 +37,10 @@ function reducer(state: Todo[], action: Action): Todo[]{
     }
 }
 
-const initialTodos = [
-    { id: 1, text: 'Learn React', done: false },
-]
 
-export default function TodoList(){
+export default function TodoList() : React.ReactNode{
     const [cnt, setCnt] = useState<number>(2);
-    const [todoItems, dispatch ] = useReducer(reducer, initialTodos); 
+    const [todoItems, dispatch ] = useReducer(reducer, INITIALTodos); 
     const [text, setText] = useState<string>("");
     const [editId, setEditId] = useState<number | null>(null);
 
